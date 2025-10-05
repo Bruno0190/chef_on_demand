@@ -1,9 +1,9 @@
 package org.java.progetti.java.spring.chef_on_demand.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.util.*;
 
 @Entity
 @Table(name = "menu")
@@ -14,6 +14,7 @@ public class Menu {
     private Long id;
 
     @Column(nullable= false)
+    @Size(max = 50, message = "nome piatto max di 50 caratteri")
     private String name;
 
 
