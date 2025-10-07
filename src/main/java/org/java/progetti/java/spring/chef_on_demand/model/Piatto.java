@@ -1,5 +1,7 @@
 package org.java.progetti.java.spring.chef_on_demand.model;
 
+import java.util.List;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -34,6 +36,13 @@ public class Piatto {
     @Column(nullable = false)
     @NotBlank(message = "foto obbligatoria")
     private String foto;
+
+    @ManyToOne
+    @JoinColumn(name = "chef_id", nullable = false)
+    private Chef chef;
+
+    @ManyToMany(mappedBy = "piatti")
+    private List<Menu> menu;
 
     public Piatto() {
     }
@@ -80,6 +89,22 @@ public class Piatto {
 
     public void setFoto(String foto){
         this.foto = foto;
+    }
+
+    public Chef getChef() {
+        return chef;
+    }
+
+    public void setChef(Chef chef) {
+        this.chef = chef;
+    }
+
+    public List<Menu> getMenu() {
+        return menu;
+    }
+
+    public void setMenu(List<Menu> menu) {
+        this.menu = menu;
     }
 
 }

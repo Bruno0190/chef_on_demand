@@ -48,6 +48,15 @@ public class Chef {
     @NotBlank
     @Pattern(regexp = "^(\\d ?){7,12}$", message = "Il numero di telefono deve contenere solo cifre e spazi (7-12 caratteri)")
     private String telefono;    
+
+    @OneToMany(mappedBy = "chef", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Piatto> piatti = new ArrayList<>();
+
+    @OneToMany(mappedBy = "chef", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Menu> menu;
+
+    @OneToMany(mappedBy = "chef", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Messaggio> messaggi = new ArrayList<>();
     
     public Chef() {
     }
@@ -120,5 +129,28 @@ public class Chef {
         this.telefono = telefono;
     }
 
+    public List<Piatto> getPiatti() {
+        return piatti;
+    }
+
+    public void setPiatti(List<Piatto> piatti) {
+        this.piatti = piatti;
+    }
+
+    public List<Menu> getMenu() {
+        return menu;
+    }
+
+    public void setMenu(List<Menu> menu) {
+        this.menu = menu;
+    }
+
+    public List<Messaggio> getMessaggi() {
+        return messaggi;
+    }
+
+    public void setMessaggi(List<Messaggio> messaggi) {
+        this.messaggi = messaggi;
+    }
 
 }
